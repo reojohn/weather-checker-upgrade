@@ -1,9 +1,12 @@
-import React from 'react';
+import React,{lazy,Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
-import App from './App.jsx';
+import Landing from './Landing.jsx';
+const App=lazy(()=>import('./App.jsx'));
 import './styles.css';
 import './responsive.css';
-createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
+const isDashboard=/^\/dashboard\/?$/.test(window.location.pathname);
+if(isDashboard)document.title='Weather Checker | Dashboard';
+createRoot(document.getElementById('root')).render(<React.StrictMode>{isDashboard?<Suspense fallback={<div className="dashboard-loading" role="status">Opening Weather Checker…</div>}><App/></Suspense>:<Landing/>}</React.StrictMode>);
 
 if('serviceWorker' in navigator){
  if(import.meta.env.PROD){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));}
