@@ -7,3 +7,23 @@
 @media(max-width:740px){.landing-header-inner{min-height:70px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));gap:9px}.landing-brand img{width:37px;height:37px}.landing-brand{gap:7px}.landing-brand b{font-size:16px}.landing-brand small{font-size:6.4px;letter-spacing:.12em}.landing-nav{display:none}.landing-header .landing-action{font-size:.76rem;gap:6px;min-height:44px;padding:10px 12px}.landing-header .landing-action svg{width:14px}.landing-hero{min-height:0;background-position:58% center}.landing-hero-inner{grid-template-columns:minmax(0,1fr);padding:45px 18px 26px;gap:32px}.landing-kicker{font-size:.58rem;letter-spacing:.1em}.landing-hero h1{font-size:clamp(43px,9.5vw,66px);margin:19px 0 17px}.landing-lead{font-size:15px;line-height:1.65}.landing-hero-actions{margin-top:23px;gap:8px 18px}.landing-hero-actions .landing-action{min-height:48px;padding:12px 17px;font-size:.85rem}.landing-text-link{font-size:.8rem}.landing-trust{margin-top:18px;gap:10px 15px;font-size:.7rem}.landing-preview-wrap{max-width:470px;width:100%;margin:auto}.landing-preview{padding:17px;border-radius:20px}.landing-preview-weather{padding:17px 0 14px}.landing-preview-weather .weather-glyph{width:86px}.landing-preview-metrics>div{padding:8px}.landing-preview-metrics b{font-size:.88rem}.landing-preview-note{font-size:.62rem}.landing-hero-footer{padding:0 18px 18px;font-size:.55rem;letter-spacing:.06em}.landing-hero-footer a{font-size:.65rem}.landing-content{padding:0 14px}.landing-facts{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:14px}.landing-facts>div{padding:15px}.landing-facts>div:nth-child(3){border-left:0}.landing-facts>div:nth-child(n+3){border-top:1px solid #b9d9ed1a}.landing-facts small{font-size:.72rem}.landing-features{padding:55px 0}.landing-section-intro{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:20px}.landing-section-intro>p{font-size:.88rem}.landing-feature-grid{grid-template-columns:minmax(0,1fr);gap:9px}.landing-feature{min-height:0;padding:18px;border-radius:15px}.landing-feature-top{margin-bottom:16px}.landing-feature-icon{width:42px;height:42px}.landing-feature h3{font-size:1.08rem}.landing-about{grid-template-columns:minmax(0,1fr);gap:26px;padding:22px 19px}.landing-about-action{padding-top:23px;border-top:1px solid #b4d5e41e}.landing-footer{flex-direction:column;align-items:flex-start;gap:15px;padding:26px 18px max(26px,env(safe-area-inset-bottom))}.landing-footer p{max-width:none}.dashboard-home-link{min-height:40px;margin-bottom:8px}}
 @media(max-width:360px){.landing-header .landing-action{padding:9px;font-size:.7rem}.landing-header .landing-action svg{display:none}.landing-hero h1{font-size:40px}.landing-preview{padding:13px}.landing-preview-metrics{gap:5px}.landing-preview-metrics>div{padding:7px}.landing-preview-metrics small{font-size:.64rem}.landing-preview-metrics b{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.landing-page *, .dashboard-home-link{transition:none!important;scroll-behavior:auto!important}.landing-action:hover,.landing-feature:hover{transform:none}}
+
+/* Dashboard return navigation: compact mobile header, unchanged desktop link. */
+.mobile-home-link{display:none}
+@media(max-width:740px){
+ .shell .workspace .dashboard-home-link{display:none}
+ .shell .sidebar-head{gap:7px}
+ .shell .sidebar-head .mobile-home-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2);color:var(--accent);text-decoration:none}
+ .shell .sidebar-head .mobile-home-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ .shell .sidebar-head .side-brand{flex:1 1 auto;min-width:0;gap:6px}
+ .shell .sidebar-head .brand-text{min-width:0;overflow:hidden}
+ .shell .sidebar-head .brand-text b,.shell .sidebar-head .brand-text small{display:block;overflow:hidden;text-overflow:ellipsis}
+ .shell .sidebar-head .mobile-menu-button{flex:0 0 auto}
+}
+@media(max-width:380px){
+ .shell .sidebar-head .mobile-menu-button{width:44px;padding:0;justify-content:center}
+ .shell .sidebar-head .mobile-menu-button span{display:none}
+ .shell .sidebar-head .brand-icon{width:30px;height:30px}
+ .shell .sidebar-head .brand-text b{font-size:13px}
+ .shell .sidebar-head .brand-text small{font-size:7px;letter-spacing:.04em}
+}
