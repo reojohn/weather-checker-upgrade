@@ -1,0 +1,42 @@
+# Credentials / local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Dependencies and builds
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Original source files must not be committed (exposed credentials)
+/index.html
+/index.css
+/index.js
+/html draft.txt
+# Local archives, logs and generated dependency checks
+*.zip
+*.log
+*.bak
+*.sqlite*
+*.db
+*.pfx
+*.p12
+*.crt
+*.cer
+.wc-dependencies.sha256
+/Install Sky Photos.bat
+/tools/install_sky_photos.py
+
+# Deployment tooling and local npm credentials
+.vercel/
+.npmrc

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {makeSnapshot,wallLabel} from './recommendations.js';
+const now=new Date('2026-12-07T04:00:00Z');
+const data={timezone:'Asia/Manila',current:{time:'2026-12-07T12:00',temperature_c:31,code:1,private:'not sent'},hourly:[],forecast:[]};
+const air={timezone:'Asia/Manila',time:'2026-12-07T12:00',values:{us_aqi:0}};
+test('uses local time and preserves zero AQI without sending location metadata',()=>{const s=makeSnapshot(data,air,{status:'unavailable'},now);assert.equal(s.now_local,'2026-12-07T12:00:00');assert.equal(s.aqi,0);assert.equal(s.current.private,undefined);assert.equal(s.official_status,'unavailable');});
+test('stale or foreign AQI is not reused',()=>{assert.equal(makeSnapshot(data,{...air,time:'2026-12-07T08:00'},null,now).aqi,null);assert.equal(makeSnapshot(data,{...air,timezone:'Europe/London'},null,now).aqi,null);});
+test('warning flags distinguish actual regional watch from unrelated notices',()=>{const official={status:'partial',items:[{match:'matched',validity:'current'}],fallback:{items:[{type:'watch',relevance:'province'},{type:'watch',relevance:'none'}]}};const s=makeSnapshot(data,air,official,now);assert.equal(s.confirmed_warning,true);assert.equal(s.uncertain_warning,false);assert.equal(s.regional_watch,true);assert.equal(makeSnapshot(data,air,{status:'available',fallback:{items:[{type:'watch',relevance:'none'}]}},now).regional_watch,false);});
+test('missing weather and local labels',()=>{assert.equal(makeSnapshot(null,null,null,now),null);assert.match(wallLabel('2026-12-07T12:00'),/12:00/);});

@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {solarState,localWallTime,uvInfo,forecastIndicators,sunArcPoint,sunArcPath,sunMarkerProgress,formatSolarClock} from './solar.js';
+import {cities,nearbyLabel} from './cities.js';
+const forecast=[{date:'2026-12-07',sunrise:'2026-12-07T06:00',sunset:'2026-12-07T18:00'},{date:'2026-12-08',sunrise:'2026-12-08T06:00',sunset:'2026-12-08T18:00'}];
+test('solar midpoint in selected location, not browser timezone',()=>{const s=solarState(forecast,'Asia/Manila',new Date('2026-12-07T04:00:00Z'));assert.equal(s.progress,.5);assert.equal(s.noon,'12:00');assert.equal(s.minutes,720);assert.equal(s.state,'Daylight');});
+test('solar night and next local day',()=>{assert.equal(solarState(forecast,'Asia/Manila',new Date('2026-12-07T20:00:00Z')).state,'Before sunrise');assert.equal(solarState(forecast,'Asia/Manila',new Date('2026-12-07T12:00:00Z')).state,'After sunset');assert.equal(localWallTime(new Date('2026-12-07T20:00:00Z'),'Asia/Manila'),'2026-12-08T04:00:00');});
+test('solar unavailable for missing or invalid dates',()=>{assert.equal(solarState(forecast,'Asia/Manila',new Date('2026-12-10T04:00:00Z')),null);assert.equal(solarState([{date:'2026-12-07',sunrise:null,sunset:null}],'Asia/Manila',new Date('2026-12-07T04:00:00Z')),null);});
+test('UV severity and null handling',()=>{for(const [value,label] of [[0,'Low'],[3,'Moderate'],[6,'High'],[8,'Very high'],[11,'Extreme'],[null,'Unavailable']])assert.equal(uvInfo(value).label,label);});
+test('forecast indicators use metric data and do not invent warnings',()=>{assert.equal(forecastIndicators(null).length,0);assert.equal(forecastIndicators({current:{time:'2026-12-07T10:00',code:95,feels_like_c:42,wind_kmh:45},forecast:[{date:'2026-12-07',rain_probability:80,uv_max:9}]}).length,5);});
+test('all 21 city coordinates present; GPS labels are approximate',()=>{assert.equal(cities.length,21);assert.equal(new Set(cities.map(c=>c.name)).size,21);assert.equal(nearbyLabel(8.4542,124.6319).name,'Near Cagayan de Oro');assert.equal(nearbyLabel(0,0).name,'Current location');});
+
+test('HIC-style arc has symmetric shoulders and an apex at midpoint',()=>{assert.deepEqual(sunArcPoint(0),{x:12,y:108});assert.deepEqual(sunArcPoint(.5),{x:110,y:20});assert.ok(Math.abs(sunArcPoint(1).y-108)<1e-8);assert.ok(Math.abs(sunArcPoint(.28).y-sunArcPoint(.72).y)<1e-8);assert.match(sunArcPath(0,1),/^M12.00 108.00/);assert.equal(sunArcPath(.28,.72).split('L').length,61);});
+test('sun follows daylight and moon uses the two HIC night anchors',()=>{for(const [instant,expected] of [['2026-12-06T22:00:00Z',0],['2026-12-07T04:00:00Z',.5],['2026-12-07T10:00:00Z',1],['2026-12-07T12:00:00Z',.72],['2026-12-07T20:00:00Z',.28]])assert.equal(sunMarkerProgress(solarState(forecast,'Asia/Manila',new Date(instant))),expected);});
+test('solar clock supports midnight, noon, evening, and invalid values',()=>{for(const [time,label] of [['00:05','12:05 AM'],['06:08','6:08 AM'],['12:00','12:00 PM'],['17:26','5:26 PM'],['24:00','—'],[null,'—']])assert.equal(formatSolarClock(time),label);});
+test('international location time and daylight selection stay timezone-aware',()=>{const s=solarState(forecast,'America/New_York',new Date('2026-12-07T17:00:00Z'));assert.equal(s.progress,.5);assert.equal(sunMarkerProgress(s),.5);});
